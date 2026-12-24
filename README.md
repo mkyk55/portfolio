@@ -13,7 +13,7 @@ npm run dev
 
 Open the local URL Vite prints. For a production preview, run `npm run build` followed by `npm run preview`. Deploy the contents of `dist` at the site root and configure the host to serve `index.html` for client routes such as `/blog/<slug>` (not for missing assets).
 
-Copy `.env.example` to `.env.local` and set `VITE_SITE_URL` to your public origin before the production build. This enables canonical URLs and generates `dist/sitemap.xml` and a sitemap directive in `robots.txt`. No domain is assumed in local development. Client-side article metadata is available to JavaScript-capable crawlers; use prerendering or SSR for per-article previews on crawlers that cannot execute JavaScript.
+Copy `.env.example` to `.env.local` and set `VITE_SITE_URL` to your public site URL, including any base path and ending in `/`, before the production build. This enables canonical URLs and generates `dist/sitemap.xml` and a sitemap directive in `robots.txt`. No domain is assumed in local development. Client-side article metadata is available to JavaScript-capable crawlers; use prerendering or SSR for per-article previews on crawlers that cannot execute JavaScript.
 
 ## Free deployment with GitHub Actions (GitHub Pages)
 
@@ -23,6 +23,8 @@ This project includes a ready workflow at `.github/workflows/deploy-pages.yml`.
 2. In your repository, open **Settings → Pages**.
 3. Set **Build and deployment** source to **GitHub Actions**.
 4. Push to `main` (or run the workflow manually from **Actions**).
+
+Pages must be enabled in repository settings before deployment; the workflow cannot enable it with `GITHUB_TOKEN`.
 
 The workflow builds with the correct Vite base path for both:
 - `https://<user>.github.io/` (user/organization site repo), and

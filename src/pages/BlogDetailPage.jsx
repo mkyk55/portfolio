@@ -41,7 +41,8 @@ function Article({ post }) {
   const [shareMessage, setShareMessage] = useState('')
   const body = useRef(null)
   const { hash, pathname } = useLocation()
-  const url = new URL(pathname, import.meta.env.VITE_SITE_URL || window.location.origin).href
+  const site = import.meta.env.VITE_SITE_URL || new URL(import.meta.env.BASE_URL, window.location.origin).href
+  const url = new URL(pathname.replace(/^\//, ''), site.endsWith('/') ? site : `${site}/`).href
   useEffect(() => {
     let active = true
     Promise.resolve().then(() => loadArticle[post.slug]()).then(
