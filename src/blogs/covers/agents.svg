@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" fill="none">
+  <title>Agents: a bounded decision loop</title>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#30203b"/><stop offset="1" stop-color="#12172d"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#dba6d0" stroke-opacity=".1"/></pattern></defs>
+  <path fill="url(#bg)" d="M0 0h800v360H0z"/><path fill="url(#grid)" d="M0 0h800v360H0z"/>
+  <g stroke="#daa4cc" stroke-width="2.5"><path d="M393 177h62m81-40V94h121v43m0 74v59H536v-55"/><path d="m650 128 7 9 7-9m-135 96 7-9 7 9"/><path d="m536 133 53 44-53 44-53-44z" fill="#553550"/>
+    <rect x="622" y="145" width="70" height="58" rx="10" fill="#422e43"/><path d="M641 165h33m-33 10h25m-25 10h28"/>
+    <circle cx="392" cy="177" r="11" fill="#dca9d0"/><path d="M589 177h31" stroke-dasharray="4 4"/>
+  </g>
+  <g font-family="monospace" fill="#e6b6d9"><text x="48" y="108" font-size="15" letter-spacing="3">FIELD NOTE  /  03</text><text x="46" y="191" font-size="62" font-weight="bold" fill="#f5ebfa">Agents</text><text x="49" y="229" font-size="17">Decision loops</text></g>
+</svg>

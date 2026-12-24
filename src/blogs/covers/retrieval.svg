@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" fill="none">
+  <title>Retrieval: a question becomes evidence</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#262047"/><stop offset="1" stop-color="#101629"/></linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#8c7bb6" stroke-opacity=".14"/></pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h800v360H0z"/><path fill="url(#grid)" d="M0 0h800v360H0z"/>
+  <g stroke="#9e89e5" stroke-width="2">
+    <path d="m390 69 131 69m-131-69 16 125m115-56-115 56m115-56 107 62m-222-6 122 91m100-85-100 85m-7-147 7 147m100-85 77-94" stroke-dasharray="4 6"/>
+    <circle cx="521" cy="138" r="47" stroke-opacity=".3"/><circle cx="521" cy="138" r="33" stroke-opacity=".6"/>
+    <g fill="#28213f"><circle cx="390" cy="69" r="8"/><circle cx="406" cy="194" r="13"/><circle cx="628" cy="200" r="11"/><circle cx="528" cy="285" r="8"/><circle cx="705" cy="106" r="6"/></g>
+    <path d="m521 117 20 12v22l-20 11-20-11v-22z" fill="#bca4ff"/>
+  </g>
+  <g font-family="monospace" fill="#c7baff"><text x="48" y="108" font-size="15" letter-spacing="3">FIELD NOTE  /  01</text><text x="46" y="191" font-size="62" font-weight="bold" fill="#f1edff">RAG</text><text x="49" y="229" font-size="17">Retrieval systems</text></g>
+</svg>

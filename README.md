@@ -1,0 +1,73 @@
+# Mayank Kumar | Engineering portfolio
+
+A React + Vite portfolio with a static Markdown publication. No account, database or API keys are required to run it.
+
+## Run locally
+
+Use Node.js 22.12+ and npm. From this directory:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL Vite prints. For a production preview, run `npm run build` followed by `npm run preview`. Deploy the contents of `dist` at the site root and configure the host to serve `index.html` for client routes such as `/blog/<slug>` (not for missing assets).
+
+Copy `.env.example` to `.env.local` and set `VITE_SITE_URL` to your public origin before the production build. This enables canonical URLs and generates `dist/sitemap.xml` and a sitemap directive in `robots.txt`. No domain is assumed in local development. Client-side article metadata is available to JavaScript-capable crawlers; use prerendering or SSR for per-article previews on crawlers that cannot execute JavaScript.
+
+## Free deployment with GitHub Actions (GitHub Pages)
+
+This project includes a ready workflow at `.github/workflows/deploy-pages.yml`.
+
+1. Push this project to GitHub.
+2. In your repository, open **Settings → Pages**.
+3. Set **Build and deployment** source to **GitHub Actions**.
+4. Push to `main` (or run the workflow manually from **Actions**).
+
+The workflow builds with the correct Vite base path for both:
+- `https://<user>.github.io/` (user/organization site repo), and
+- `https://<user>.github.io/<repo>/` (project site repo).
+
+## Project structure
+
+```text
+index.html, package.json, package-lock.json, vite.config.js
+.env.example, .gitignore, README.md
+public/                 mark.svg, robots.txt; put the real resume.pdf here
+scripts/                build-sitemap.js
+src/
+  main.jsx, App.jsx, styles.css
+  assets/images/        profile.jpg, banner.jpg
+  components/           Hero.jsx, Navigation.jsx, Contact.jsx,
+                        PortfolioSections.jsx, portfolio-sections.css
+  pages/                BlogPage.jsx, BlogDetailPage.jsx, blog.css
+  data/                 profile.js, socialLinks.js, skills.js, approach.js,
+                        experience.js, projects.js, education.js, blogs.js, categories.js
+  blogs/                publicationPlugin.js, understanding-rag.md,
+                        python-best-practices.md, getting-started-with-ai-agents.md
+    covers/             agents.svg, python.svg, retrieval.svg
+```
+
+## Update the portfolio
+
+- **Profile:** Edit `src/data/profile.js` for the headline, intro, location, availability, and toolkit. Replace the JPEGs in `src/assets/images` or update the two imports to use new filenames. The portrait and banner are separate so they can keep their own aspect ratios.
+- **Contact:** Edit `src/data/socialLinks.js` for LinkedIn, email, phone, and optional GitHub. By default the contact form opens a draft in the visitor's email app; it does not deliver mail. To enable delivery, implement a server endpoint that validates `name`, `email`, `subject`, and `message`, applies abuse controls, and returns a successful status only after acceptance. Set `VITE_CONTACT_ENDPOINT` and configure CORS for the site origin. Never put mail credentials in `VITE_*` variables.
+- **Resume:** Put the actual document in `public/resume.pdf` and set `profile.resume` to `/resume.pdf`. The navigation and hero will then offer downloads. Until then neither links to a nonexistent file.
+- **Skills:** Add a name to the appropriate category in `src/data/skills.js`. Use its `overrides` map to hide a skill or set a verified proficiency or description; the generated ID starts with the category ID. Do not assign invented proficiency levels.
+- **Projects:** Copy the existing record in `src/data/projects.js`, assign a unique ID, choose a category, and fill in the description, detail and stack. Optional thumbnail, repository and demo URLs are shown only when configured.
+- **Experience:** Add verified roles newest first to `src/data/experience.js`. Use `id`, `company`, `title`, `period`, `location`, `employmentType`, and arrays for `responsibilities`, `contributions`, `achievements`, `technologies`. An optional `logo` can point to an image. Until a resume is supplied the site presents a career overview rather than invented employers or dates.
+- **Education:** Add verified items to the corresponding `items` arrays in `src/data/education.js`; empty groups are hidden. Edit `src/data/approach.js` for the biography and leadership principles.
+- **Appearance:** Use the header theme toggle to switch dark/light modes. Adjust theme variables in `src/styles.css`; section and article-specific rules are kept next to their components.
+
+## Create and publish an article
+
+1. Create a Markdown file in `src/blogs`. Use one article title in the catalog, then `##` and `###` headings in the body for navigation. Fenced code blocks take a language name. GFM tables and standard Markdown images are supported.
+2. Add an original cover under `src/blogs/covers`. For inline images, use a stable public URL; anything in `public` is publicly accessible.
+3. Copy one entry in `src/data/blogs.js`. Set a unique ID and URL-safe slug, title, subtitle, excerpt, category, author, tags, keywords, ISO dates and reading time. Set `contentPath` and `coverImage` to the new `/src/blogs/...` paths. Categories are maintained in `src/data/categories.js`.
+4. Set `published: false` while drafting. Mark original work `demo: false`; the three starter articles are explicitly samples. Set `featured: true` to nominate a published article for the featured spot.
+5. To review locally, temporarily set `published: true`, open `/blog/<slug>` and check search, formatting, and mobile layout. Restore `false` before building if it is not ready for publication.
+6. To release, set `published: true`, build and redeploy. Set it back to `false` and redeploy to unpublish. The build plugin includes only published metadata, Markdown and covers in the production catalog. Do not publish the development server or store confidential material in the source repository.
+
+## Future CMS or API
+
+Replace the published catalog and article loader behind `virtual:published-blog` with a read-only published-content adapter. Keep slugs and metadata stable so existing links continue to work, and update sitemap generation to use the same catalog. A Django/FastAPI backend or CMS can manage authenticated editing, media uploads, previews and publication separately; enforce draft access on the server. No admin login or frontend write credentials are included here.
