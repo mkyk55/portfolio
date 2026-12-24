@@ -17,8 +17,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,16 +27,11 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
       - name: Compute site settings
         id: site
         shell: bash
         run: |
-          owner="${GITHUB_REPOSITORY_OWNER}"
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
           repo="${GITHUB_REPOSITORY#*/}"
           if [[ "$repo" == "${owner}.github.io" ]]; then
             echo "base=/" >> "$GITHUB_OUTPUT"
