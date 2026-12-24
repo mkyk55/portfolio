@@ -23,8 +23,14 @@ export default function App() {
   }, [pathname, hash])
   const title = `${profile.name} | ${profile.role}`
   const site = import.meta.env.VITE_SITE_URL
-  return <div id="top"><Helmet><title>{title}</title><meta property="og:title" content={title}/><meta property="og:description" content={profile.intro}/><meta property="og:type" content="website"/>{site && <link rel="canonical" href={new URL(pathname, site).href}/>}</Helmet><a className="skip" href="#main">Skip to content</a><Navbar/><main id="main"><Suspense fallback={<p className="wrap section" role="status">Loading article...</p>}><Routes><Route path="/" element={<Home/>}/><Route path="/blog" element={<BlogPage/>}/><Route path="/blog/:slug" element={<BlogDetail/>}/><Route path="*" element={<div className="wrap section"><h1>Page not found</h1><Link to="/">Back to portfolio</Link></div>}/></Routes></Suspense></main><Footer/></div>
+  const canonicalPath = withBasePath(pathname, import.meta.env.BASE_URL)
+  return <div id="top"><Helmet><title>{title}</title><meta property="og:title" content={title}/><meta property="og:description" content={profile.intro}/><meta property="og:type" content="website"/>{site && <link rel="canonical" href={new URL(canonicalPath, site).href}/>}</Helmet><a className="skip" href="#main">Skip to content</a><Navbar/><main id="main"><Suspense fallback={<p className="wrap section" role="status">Loading article...</p>}><Routes><Route path="/" element={<Home/>}/><Route path="/blog" element={<BlogPage/>}/><Route path="/blog/:slug" element={<BlogDetail/>}/><Route path="*" element={<div className="wrap section"><h1>Page not found</h1><Link to="/">Back to portfolio</Link></div>}/></Routes></Suspense></main><Footer/></div>
 }
 function decodeURIComponentSafe(value) {
   try { return decodeURIComponent(value) } catch { return value }
+}
+function withBasePath(pathname, baseUrl = '/') {
+  const base = `/${String(baseUrl).replace(/^\/+|\/+$/g, '')}`
+  if (base === '/') return pathname
+  return pathname === '/' ? `${base}/` : `${base}${pathname}`
 }

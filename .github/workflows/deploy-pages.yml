@@ -38,7 +38,7 @@ jobs:
             echo "site_url=https://${owner}.github.io/" >> "$GITHUB_OUTPUT"
           else
             echo "base=/${repo}/" >> "$GITHUB_OUTPUT"
-            echo "site_url=https://${owner}.github.io/${repo}/" >> "$GITHUB_OUTPUT"
+            echo "site_url=https://${owner}.github.io/" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Install dependencies
@@ -47,6 +47,7 @@ jobs:
       - name: Build
         env:
           VITE_SITE_URL: ${{ steps.site.outputs.site_url }}
+          SITE_BASE: ${{ steps.site.outputs.base }}
         run: |
           npm run build -- --base "${{ steps.site.outputs.base }}"
           cp dist/index.html dist/404.html
