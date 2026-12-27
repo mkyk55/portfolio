@@ -168,7 +168,9 @@ export function Education() {
   return <Frame id="education" label="Background" title="Education & credentials.">
     {groups.map(group => <section key={group.id} className="pf-edu-group"><h3>{group.title}</h3>
       <div className="pf-skill-grid">{group.items.map(item => <article className="pf-panel" key={item.id}>
-        <h4>{item.title}</h4><p className="pf-meta">{[item.institution, item.completionDate].filter(Boolean).join(' · ')}</p>
+        <h4>{item.title}</h4>
+        {item.institution && <p className="pf-meta">{item.institution}</p>}
+        {item.completionDate && <p className="pf-meta">{item.completionDate}</p>}
         {item.description && <p>{item.description}</p>}
         {item.credentialUrl && <a className="pf-link" href={item.credentialUrl}>View credential <ArrowUpRight size={15} aria-hidden="true" /></a>}
       </article>)}</div></section>)}

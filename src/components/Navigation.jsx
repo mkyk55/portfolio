@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { profile } from '../data/profile'
 import { socialLinks } from '../data/socialLinks'
 
-const items = [['Home', 'home'], ['About', 'about'], ['Skills', 'skills'], ['Experience', 'experience'], ['Projects', 'projects'], ['Blogs', 'blogs'], ['Contact', 'contact']]
+const items = [['Home', 'home'], ['About', 'about'], ['Skills', 'skills'], ['Experience', 'experience'], ['Projects', 'projects'], ['Education', 'education'], ['Blogs', 'blogs'], ['Contact', 'contact']]
 const target = id => id === 'blogs' ? '/blog' : `/#${id}`
 const themeKey = 'portfolio-theme'
 const initialTheme = () => {
