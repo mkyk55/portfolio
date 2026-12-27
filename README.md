@@ -30,6 +30,13 @@ The workflow builds with the correct Vite base path for both:
 - `https://<user>.github.io/` (user/organization site repo), and
 - `https://<user>.github.io/<repo>/` (project site repo).
 
+## Count visits from LinkedIn
+
+1. Create a hosted site at [GoatCounter](https://www.goatcounter.com/). If your dashboard is `https://example.goatcounter.com`, your public site code is `example`.
+2. Under **GitHub repository Settings → Secrets and variables → Actions → Variables**, add `VITE_GOATCOUNTER_CODE` with that code. Run the Pages deployment again. With no code set, the portfolio loads no analytics script.
+3. Share `https://mkyk55.github.io/portfolio/?utm_source=linkedin&utm_campaign=portfolio` on LinkedIn (substitute your own portfolio URL if using a custom domain).
+4. Open **Campaigns** in your GoatCounter dashboard and look for `portfolio` with source `linkedin`. These are measured site visits, not LinkedIn impressions or an exact count of clicks. Blocked analytics and visits before activation are not counted. Section expansions do not create extra hits.
+
 ## Project structure
 
 ```text

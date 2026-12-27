@@ -47,6 +47,7 @@ jobs:
       - name: Build
         env:
           VITE_SITE_URL: ${{ steps.site.outputs.site_url }}
+          VITE_GOATCOUNTER_CODE: ${{ vars.VITE_GOATCOUNTER_CODE }}
           SITE_BASE: ${{ steps.site.outputs.base }}
         run: |
           npm run build -- --base "${{ steps.site.outputs.base }}"
