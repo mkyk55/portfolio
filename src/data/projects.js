@@ -1,3 +1,10 @@
+import trainingCover from '../assets/projects/training.svg'
+import networkCover from '../assets/projects/network.svg'
+import portalCover from '../assets/projects/portal.svg'
+import automationCover from '../assets/projects/automation.svg'
+import assistantCover from '../assets/projects/assistant.svg'
+import analyzerCover from '../assets/projects/analyzer.svg'
+
 export const projectCategories = [
   'AI Applications', 'Full-Stack Applications', 'Frontend Development', 'FastAPI Development', 'Enterprise Platforms', 'Automation',
 ]
@@ -9,8 +16,7 @@ export const projects = [
     type: 'Enterprise project',
     category: 'FastAPI Development',
     featured: true,
-    thumbnail: '',
-    illustration: 'document',
+    thumbnail: trainingCover,
     description: 'Enterprise AI training and prompt sandbox platform with multilingual support and secure APIs.',
     detail: 'Built with a React frontend and FastAPI backend, with Azure OpenAI-powered responses, Azure SQL-backed feedback capture, and Azure App Service deployment workflows.',
     stack: ['React', 'FastAPI', 'Azure OpenAI', 'Azure SQL', 'Azure App Service'],
@@ -24,8 +30,7 @@ export const projects = [
     type: 'Enterprise POC',
     category: 'FastAPI Development',
     featured: true,
-    thumbnail: '',
-    illustration: 'document',
+    thumbnail: networkCover,
     description: 'Knowledge-sharing proof of concept for contextual enterprise retrieval.',
     detail: 'Combined a SharePoint React web part frontend with a FastAPI backend, Azure AI Search, and Azure-hosted AI services to support contextual knowledge discovery.',
     stack: ['React SharePoint Web Part', 'FastAPI', 'Azure AI Search', 'Azure Foundry'],
@@ -39,8 +44,7 @@ export const projects = [
     type: 'Enterprise product',
     category: 'Full-Stack Applications',
     featured: false,
-    thumbnail: '',
-    illustration: 'document',
+    thumbnail: portalCover,
     description: 'Enterprise administration portal with secure API and role-based workflows.',
     detail: 'Developed a React + FastAPI platform with Microsoft Entra ID authentication, Azure SQL data workflows, and Azure Blob Storage integration for event and item operations.',
     stack: ['React', 'FastAPI', 'Azure SQL', 'Azure Blob Storage', 'Microsoft Entra ID'],
@@ -54,8 +58,7 @@ export const projects = [
     type: 'Enterprise automation',
     category: 'Frontend Development',
     featured: false,
-    thumbnail: '',
-    illustration: 'document',
+    thumbnail: automationCover,
     description: 'Automated SharePoint product metadata synchronization from structured Excel sources.',
     detail: 'Implemented React-based workflows integrated with Microsoft Graph and SharePoint to create product folders, sync JSON metadata, and maintain ownership and lifecycle data.',
     stack: ['React', 'Microsoft Graph', 'SharePoint', 'Excel', 'Azure DevOps'],
@@ -69,8 +72,7 @@ export const projects = [
     type: 'Enterprise AI assistant',
     category: 'AI Applications',
     featured: false,
-    thumbnail: '',
-    illustration: 'document',
+    thumbnail: assistantCover,
     description: 'AI assistant for enterprise lessons-learnt knowledge with contextual retrieval.',
     detail: 'Integrated SQL Server data, Azure AI Search, vector search, and Azure OpenAI with an interactive DevExtreme user interface for guided exploration.',
     stack: ['.NET 8', 'DevExtreme', 'Azure OpenAI', 'Azure AI Search', 'SQL Server'],
@@ -84,8 +86,7 @@ export const projects = [
     type: 'Personal project',
     category: 'AI Applications',
     featured: true,
-    thumbnail: '',
-    illustration: 'document',
+    thumbnail: analyzerCover,
     description: 'Upload a PDF, generate a summary, and ask questions about its contents.',
     detail: 'An independent application for exploring documents through conversation. Retrieval-augmented generation connects a question to relevant passages from the uploaded PDF, giving the language model document context for its response.',
     stack: ['React', 'TypeScript', 'FastAPI', 'OpenAI API', 'RAG', 'Embeddings'],

@@ -1,4 +1,17 @@
 .pf-section { background: var(--color-ink); }
+@keyframes pf-scroll-reveal {
+  from { opacity: .65; translate: 0 .85rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 80%) {
+    .pf-section :is(h2, .pf-panel, .pf-timeline > li):not(:focus-within) {
+      animation: pf-scroll-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
 .pf-skills, .pf-projects, .pf-leadership { background: #10141e; }
 .pf-kicker, .pf-index, .pf-project-meta, .pf-art-label, .pf-art-caption { font: 600 .66rem/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .13em; }
 .pf-kicker { display: flex; align-items: center; gap: .7rem; margin-bottom: .75rem; color: var(--color-violet); }

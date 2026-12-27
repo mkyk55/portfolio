@@ -6,8 +6,12 @@ import { Socials } from './Navigation'
 const icons = [Braces, Layers3, Zap, Database, Box, Cloud]
 export default function Hero() {
   const reduce = useReducedMotion()
-  return <section className="hero" id="home" style={{ '--banner-image': `url("${p.banner}")` }}><div className="wrap">
-    <div className="hero-grid"><motion.div initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="hero-copy">
+  return <section className="hero" id="home"><div className="wrap">
+    <img className="hero-banner" src={p.banner} width="2056" height="765" fetchpriority="high"
+      alt={`${p.name} — building scalable solutions with Python, AI and cloud`}/>
+    <div className="hero-grid">
+      <div className="hero-atmosphere" aria-hidden="true"/>
+      <motion.div initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="hero-copy">
       <div className="eyeline"><span className="light-dot"/> ENGINEERING PORTFOLIO <span className="rule"/></div>
       <h1>{p.name}<i>.</i></h1>
       <h2>{p.role} <span>/</span><br/><em>{p.focus}</em></h2>
@@ -17,7 +21,7 @@ export default function Hero() {
     </motion.div>
     <div className="visual">
       <span className="cross c1">+</span><span className="cross c2">+</span>
-      <figure className="portrait"><img src={p.portrait} fetchpriority="high" alt={`${p.name}, ${p.role}`}/><figcaption>FIG 01 &nbsp;/&nbsp; PROFILE</figcaption></figure>
+      <figure className="portrait"><img src={p.portrait} alt={`${p.name}, ${p.role}`}/><figcaption>FIG 01 &nbsp;/&nbsp; PROFILE</figcaption></figure>
       <div className="editor"><div className="editor-head"><span className="lights"><i/><i/><i/></span><span><Code2 size={12}/> developer.py</span><span>PY</span></div>
         <div className="editor-lines">{[
           <><b>class</b> <strong>Developer</strong>:</>,

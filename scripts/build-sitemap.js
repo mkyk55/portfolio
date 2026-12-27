@@ -1,6 +1,7 @@
-import { appendFile, writeFile } from 'node:fs/promises'
+import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { loadEnv } from 'vite'
 import { publishedPosts } from '../src/data/blogs.js'
+import { homeTitle, homeDescription, profileSchema } from '../src/data/seo.js'
 
 const site = process.env.VITE_SITE_URL || loadEnv('production', process.cwd()).VITE_SITE_URL
 const siteBase = process.env.SITE_BASE || '/'
@@ -13,10 +14,35 @@ if (!site) {
   }
   const base = normalizeBase(siteBase)
   const withBase = path => base === '/' ? path : (path === '/' ? base : `${base.slice(0, -1)}${path}`)
-  const paths = ['/', '/blog', ...publishedPosts.map(post => `/blog/${encodeURIComponent(post.slug)}`)].map(withBase)
+  const pages = [
+    { path: '/', title: homeTitle, description: homeDescription },
+    { path: '/blog/', title: 'Engineering Blog | Mayank Kumar', description: 'Engineering notes on Python, retrieval, and agent workflows.' },
+    ...publishedPosts.map(post => ({ path: `/blog/${encodeURIComponent(post.slug)}/`, title: `${post.title} | ${post.author}`, description: post.excerpt })),
+  ]
+  const template = await readFile('dist/index.html', 'utf8')
+  await writeFile('dist/404.html', template.replace(/<main>.*?<\/main>/s, '<main><h1>Page not found</h1></main>').replace('</head>', '<meta name="robots" content="noindex"></head>'))
+  for (const page of pages) {
+    const url = new URL(withBase(page.path), origin).href
+    const home = page.path === '/'
+    const schema = home ? `<script data-rh="true" type="application/ld+json">${JSON.stringify(profileSchema(url)).replaceAll('<', '\\u003c')}</script>` : ''
+    const links = home ? [pages[1]] : page.path === '/blog/' ? pages.slice(2) : [pages[1]]
+    const nav = links.map(link => `<a href="${escapeHtml(withBase(link.path))}">${escapeHtml(link.title)}</a>`).join(' · ')
+    const html = template.replace(/<title>.*?<\/title>/, `<title>${escapeHtml(page.title)}</title>`)
+      .replace(/(<meta data-rh="true" name="description" content=")[^"]*/, `$1${escapeHtml(page.description)}`)
+      .replace('</head>', `<link data-rh="true" rel="canonical" href="${escapeHtml(url)}">${schema}</head>`)
+      .replace(/<main>.*?<\/main>/s, main => home ? main.replace('</main>', `<nav>${nav}</nav></main>`) : `<main><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.description)}</p><nav>${nav}</nav></main>`)
+    const directory = `dist${page.path}`
+    await mkdir(directory, { recursive: true })
+    await writeFile(`${directory}index.html`, html)
+  }
+  const paths = pages.map(page => withBase(page.path))
   const entries = paths.map(path => `<url><loc>${new URL(path, origin).href.replaceAll('&', '&amp;')}</loc></url>`)
   await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`)
   await appendFile('dist/robots.txt', `\nSitemap: ${new URL(withBase('/sitemap.xml'), origin).href}\n`)
+}
+
+function escapeHtml(value) {
+  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 }
 
 function normalizeBase(value) {

@@ -6,7 +6,7 @@ import Hero from './components/Hero'
 import { About, Skills, Experience, Projects, Education, Leadership } from './components/PortfolioSections'
 import Contact from './components/Contact'
 import BlogPage, { BlogPreview } from './pages/BlogPage'
-import { profile } from './data/profile'
+import { homeTitle, homeDescription, profileSchema } from './data/seo'
 
 const BlogDetail = lazy(() => import('./pages/BlogDetailPage'))
 function Home() {
@@ -21,10 +21,12 @@ export default function App() {
     })
     return () => cancelAnimationFrame(frame)
   }, [pathname, hash])
-  const title = `${profile.name} | ${profile.role}`
   const site = import.meta.env.VITE_SITE_URL
-  const canonicalPath = withBasePath(pathname, import.meta.env.BASE_URL)
-  return <div id="top"><Helmet><title>{title}</title><meta property="og:title" content={title}/><meta property="og:description" content={profile.intro}/><meta property="og:type" content="website"/>{site && <link rel="canonical" href={new URL(canonicalPath, site).href}/>}</Helmet><a className="skip" href="#main">Skip to content</a><Navbar/><main id="main"><Suspense fallback={<p className="wrap section" role="status">Loading article...</p>}><Routes><Route path="/" element={<Home/>}/><Route path="/blog" element={<BlogPage/>}/><Route path="/blog/:slug" element={<BlogDetail/>}/><Route path="*" element={<div className="wrap section"><h1>Page not found</h1><Link to="/">Back to portfolio</Link></div>}/></Routes></Suspense></main><Footer/></div>
+  const canonicalPath = withBasePath(`${pathname.replace(/\/+$/, '')}/`, import.meta.env.BASE_URL)
+  const canonical = site && new URL(canonicalPath, site).href
+  return <div id="top"><Helmet><title>{homeTitle}</title><meta name="description" content={homeDescription}/><meta property="og:title" content={homeTitle}/><meta property="og:description" content={homeDescription}/><meta property="og:type" content="website"/>{canonical && <link rel="canonical" href={canonical}/>}
+    {canonical && pathname === '/' && <script type="application/ld+json">{JSON.stringify(profileSchema(canonical))}</script>}
+  </Helmet><a className="skip" href="#main">Skip to content</a><Navbar/><main id="main"><Suspense fallback={<p className="wrap section" role="status">Loading article...</p>}><Routes><Route path="/" element={<Home/>}/><Route path="/blog" element={<BlogPage/>}/><Route path="/blog/:slug" element={<BlogDetail/>}/><Route path="*" element={<div className="wrap section"><h1>Page not found</h1><Link to="/">Back to portfolio</Link></div>}/></Routes></Suspense></main><Footer/></div>
 }
 function decodeURIComponentSafe(value) {
   try { return decodeURIComponent(value) } catch { return value }

@@ -13,7 +13,9 @@ npm run dev
 
 Open the local URL Vite prints. For a production preview, run `npm run build` followed by `npm run preview`. Deploy the contents of `dist` at the site root and configure the host to serve `index.html` for client routes such as `/blog/<slug>` (not for missing assets).
 
-Copy `.env.example` to `.env.local` and set `VITE_SITE_URL` to your public origin before the production build. This enables canonical URLs and generates `dist/sitemap.xml` and a sitemap directive in `robots.txt`. No domain is assumed in local development. Client-side article metadata is available to JavaScript-capable crawlers; use prerendering or SSR for per-article previews on crawlers that cannot execute JavaScript.
+Copy `.env.example` to `.env.local` and set `VITE_SITE_URL` to your public origin before the production build. The build writes crawlable HTML summaries, canonical links, homepage profile structured data, and a sitemap for the homepage, blog index, and published articles. Full interactive pages load with React. No domain is assumed in local development.
+
+After deployment, verify the portfolio URL prefix in Google Search Console, submit `sitemap.xml` under that prefix, and use URL Inspection to request indexing for the homepage. Link to the canonical portfolio URL from public professional profiles. Indexing and rankings are not guaranteed.
 
 ## Free deployment with GitHub Actions (GitHub Pages)
 
@@ -51,10 +53,10 @@ src/
 ## Update the portfolio
 
 - **Profile:** Edit `src/data/profile.js` for the headline, intro, location, availability, and toolkit. Replace the JPEGs in `src/assets/images` or update the two imports to use new filenames. The portrait and banner are separate so they can keep their own aspect ratios.
-- **Contact:** Edit `src/data/socialLinks.js` for LinkedIn, email, phone, and optional GitHub. By default the contact form opens a draft in the visitor's email app; it does not deliver mail. To enable delivery, implement a server endpoint that validates `name`, `email`, `subject`, and `message`, applies abuse controls, and returns a successful status only after acceptance. Set `VITE_CONTACT_ENDPOINT` and configure CORS for the site origin. Never put mail credentials in `VITE_*` variables.
+- **Contact:** Edit `src/data/socialLinks.js` for LinkedIn, email, phone, and optional GitHub. By default the form prepares a draft and offers Gmail, Outlook.com, or the visitor's mail app; the visitor sends the message there. To enable delivery, implement a server endpoint that validates `name`, `email`, `subject`, and `message`, applies abuse controls, and returns a successful status only after acceptance. Set `VITE_CONTACT_ENDPOINT` and configure CORS for the site origin. Never put mail credentials in `VITE_*` variables.
 - **Resume:** Put the actual document in `public/resume.pdf` and set `profile.resume` to `/resume.pdf`. The navigation and hero will then offer downloads. Until then neither links to a nonexistent file.
 - **Skills:** Add a name to the appropriate category in `src/data/skills.js`. Use its `overrides` map to hide a skill or set a verified proficiency or description; the generated ID starts with the category ID. Do not assign invented proficiency levels.
-- **Projects:** Copy the existing record in `src/data/projects.js`, assign a unique ID, choose a category, and fill in the description, detail and stack. Optional thumbnail, repository and demo URLs are shown only when configured.
+- **Projects:** Copy an existing record in `src/data/projects.js`, assign a unique ID, choose a category, and fill in the description, detail and stack. Set `thumbnail` to a cover imported from `src/assets/projects/` or to a custom image URL. Repository and demo links are optional.
 - **Experience:** Add verified roles newest first to `src/data/experience.js`. Use `id`, `company`, `title`, `period`, `location`, `employmentType`, and arrays for `responsibilities`, `contributions`, `achievements`, `technologies`. An optional `logo` can point to an image. Until a resume is supplied the site presents a career overview rather than invented employers or dates.
 - **Education:** Add verified items to the corresponding `items` arrays in `src/data/education.js`; empty groups are hidden. Edit `src/data/approach.js` for the biography and leadership principles.
 - **Appearance:** Use the header theme toggle to switch dark/light modes. Adjust theme variables in `src/styles.css`; section and article-specific rules are kept next to their components.

@@ -50,7 +50,6 @@ jobs:
           SITE_BASE: ${{ steps.site.outputs.base }}
         run: |
           npm run build -- --base "${{ steps.site.outputs.base }}"
-          cp dist/index.html dist/404.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
