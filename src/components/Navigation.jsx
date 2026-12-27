@@ -8,8 +8,8 @@ const items = [['Home', 'home'], ['About', 'about'], ['Skills', 'skills'], ['Exp
 const target = id => `/#${id}`
 const themeKey = 'portfolio-theme'
 const initialTheme = () => {
-  if (typeof window === 'undefined') return 'dark'
-  return localStorage.getItem(themeKey) === 'light' ? 'light' : 'dark'
+  if (typeof window === 'undefined') return 'light'
+  return localStorage.getItem(themeKey) === 'dark' ? 'dark' : 'light'
 }
 
 function Brand() {
@@ -36,7 +36,8 @@ export function Navbar() {
   }, [location])
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    document.documentElement.style.colorScheme = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',
+      getComputedStyle(document.documentElement).getPropertyValue('--color-ink').trim())
     localStorage.setItem(themeKey, theme)
   }, [theme])
   return <header className="topbar"><div className="wrap nav-inner"><Brand/>

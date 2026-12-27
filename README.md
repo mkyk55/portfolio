@@ -66,7 +66,7 @@ src/
 - **Projects:** Copy an existing record in `src/data/projects.js`, assign a unique ID, choose a category, and fill in the description, detail and stack. Set `thumbnail` to a cover imported from `src/assets/projects/` or to a custom image URL. Repository and demo links are optional.
 - **Experience:** Maintain the resume-backed career timeline in `src/data/experience.js`, newest role first. Each record includes the company, title, period and location. Optional fields include `employmentType`, `logo`, `responsibilities`, `contributions`, `achievements`, and `technologies`.
 - **Education:** Add verified items to the corresponding `items` arrays in `src/data/education.js`; empty groups are hidden. Edit `src/data/approach.js` for the biography and leadership principles.
-- **Appearance:** Use the header theme toggle to switch dark/light modes. Adjust theme variables in `src/styles.css`; section and article-specific rules are kept next to their components.
+- **Appearance:** First-time visitors see the light theme. The header toggle remembers a light or dark choice on the device. Both palettes, syntax colors and card styling tokens live in `src/styles.css`; section and article styles use those shared tokens.
 
 ## Create and publish an article
 
