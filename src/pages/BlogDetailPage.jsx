@@ -7,6 +7,7 @@ import rehypeHighlight from 'rehype-highlight'
 import { ArrowLeft, Link2 } from 'lucide-react'
 import { loadArticle, publishedPosts } from 'virtual:published-blog'
 import { BlogCard, BlogDate } from './BlogPage'
+import { articleMetadata, articlePath, serializeSchema } from '../blogs/articleMetadata'
 
 const element = (tagName, properties, children) => ({ type: 'element', tagName, properties, children })
 const textNode = value => ({ type: 'text', value })
@@ -40,8 +41,9 @@ function Article({ post }) {
   const [state, setState] = useState({}), [attempt, setAttempt] = useState(0)
   const [shareMessage, setShareMessage] = useState('')
   const body = useRef(null)
-  const { hash, pathname } = useLocation()
-  const url = new URL(pathname, import.meta.env.VITE_SITE_URL || window.location.origin).href
+  const { hash } = useLocation()
+  const url = new URL(articlePath(post.slug, import.meta.env.BASE_URL), import.meta.env.VITE_SITE_URL || window.location.origin).href
+  const { meta, schema } = articleMetadata(post, url, new URL(post.coverImage, url).href)
   useEffect(() => {
     let active = true
     Promise.resolve().then(() => loadArticle[post.slug]()).then(
@@ -68,10 +70,10 @@ function Article({ post }) {
     .map(item => ({ item, score: Number(item.category === post.category) * 2 + item.tags.filter(tag => post.tags.includes(tag)).length }))
     .sort((a, b) => b.score - a.score).slice(0, 2)
   return <article className="section bl bl-detail"><div className="wrap">
-    <Helmet><title>{post.title} | {post.author}</title><meta name="description" content={post.excerpt}/><meta name="author" content={post.author}/>
-      <meta property="og:title" content={post.title}/><meta property="og:description" content={post.excerpt}/><meta property="og:type" content="article"/>
-      <meta property="og:image" content={new URL(post.coverImage, url).href}/><meta property="og:url" content={url}/>
-      <meta property="article:published_time" content={post.publishedAt}/><meta property="article:modified_time" content={post.updatedAt}/>
+    <Helmet><title>{post.title} | {post.author}</title><meta name="description" content={post.excerpt}/>
+      <link rel="canonical" href={url}/>
+      {meta.map(([attr, key, content]) => <meta key={key} {...{ [attr]: key, content }}/>)}
+      <script type="application/ld+json">{serializeSchema(schema)}</script>
     </Helmet>
     <Link className="bl-back" to="/blog"><ArrowLeft size={16}/> All articles</Link>
     <header className="bl-story-head"><div className="bl-flags"><span>{post.category}</span>{post.demo && <small>Sample article</small>}</div>

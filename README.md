@@ -70,6 +70,22 @@ src/
 5. To review locally, temporarily set `published: true`, open `/blog/<slug>` and check search, formatting, and mobile layout. Restore `false` before building if it is not ready for publication.
 6. To release, set `published: true`, build and redeploy. Set it back to `false` and redeploy to unpublish. The build plugin includes only published metadata, Markdown and covers in the production catalog. Do not publish the development server or store confidential material in the source repository.
 
+Optionally start the Markdown file with YAML front matter to override any of the following catalog fields:
+
+```yaml
+---
+title: Designing a streaming import
+description: Process large inputs without loading the entire file into memory.
+date: 2026-05-20
+category: Python Development
+tags: [Python, Streaming]
+coverImage: /src/blogs/covers/python.svg
+featured: true
+---
+```
+
+`description` sets the excerpt and search/social preview; `date` sets the publication date (`YYYY-MM-DD`). Omitted fields keep their catalog values. The catalog alone controls slugs and publication status: neither an unlisted file nor front matter can publish a draft. Front matter is stripped before rendering. Static article summaries, Open Graph previews, `BlogPosting` JSON-LD and the sitemap use the same published catalog as the app. For a subdirectory deployment, set `SITE_BASE` to the same path passed to Vite’s `--base` (the Pages workflow sets both).
+
 ## Future CMS or API
 
 Replace the published catalog and article loader behind `virtual:published-blog` with a read-only published-content adapter. Keep slugs and metadata stable so existing links continue to work, and update sitemap generation to use the same catalog. A Django/FastAPI backend or CMS can manage authenticated editing, media uploads, previews and publication separately; enforce draft access on the server. No admin login or frontend write credentials are included here.

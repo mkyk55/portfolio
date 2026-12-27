@@ -4,8 +4,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { profile } from '../data/profile'
 import { socialLinks } from '../data/socialLinks'
 
-const items = [['Home', 'home'], ['About', 'about'], ['Skills', 'skills'], ['Experience', 'experience'], ['Projects', 'projects'], ['Education', 'education'], ['Blogs', 'blogs'], ['Contact', 'contact']]
-const target = id => id === 'blogs' ? '/blog' : `/#${id}`
+const items = [['Home', 'home'], ['About', 'about'], ['Skills', 'skills'], ['Experience', 'experience'], ['Projects', 'projects'], ['Education', 'education'], ['Blogs', 'blog'], ['Contact', 'contact']]
+const target = id => `/#${id}`
 const themeKey = 'portfolio-theme'
 const initialTheme = () => {
   if (typeof window === 'undefined') return 'dark'
@@ -22,11 +22,11 @@ export function Navbar() {
   const [theme, setTheme] = useState(initialTheme)
   useEffect(() => {
     toggle(false)
-    if (location.pathname !== '/') { setActive(location.pathname.startsWith('/blog') ? 'blogs' : ''); return }
+    if (location.pathname !== '/') { setActive(location.pathname.startsWith('/blog') ? 'blog' : ''); return }
     const track = () => {
       const current = items.filter(([, id]) => {
         const el = document.getElementById(id)
-        return el && el.getBoundingClientRect().top <= window.innerHeight * .35
+        return el && (el.closest('details') || el).getBoundingClientRect().top <= window.innerHeight * .35
       }).at(-1)
       setActive(current?.[1] ?? 'home')
     }
@@ -47,7 +47,7 @@ export function Navbar() {
       aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
       onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
       {theme === 'dark' ? <Sun size={15}/> : <Moon size={15}/>}<span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
-    </button>{profile.resume ? <a className="nav-cta" href={profile.resume} download><Download size={15}/> Resume</a> : <Link className="nav-cta" to="/#contact">Let's talk <ArrowUpRight size={15}/></Link>}
+    </button>{profile.resume ? <a className="nav-cta" href={profile.resume} download aria-label="Download resume"><Download size={15}/><span>Resume</span></a> : <Link className="nav-cta" to="/#contact">Let's talk <ArrowUpRight size={15}/></Link>}
     <button id="menu-toggle" type="button" className="menu-toggle" aria-controls="primary-nav" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => toggle(!open)}>{open ? <X/> : <Menu/>}</button></div>
   </div></header>
 }

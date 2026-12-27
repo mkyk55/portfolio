@@ -8,6 +8,7 @@ import { about, approach } from '../data/approach'
 import { skillCategories, skills } from '../data/skills'
 import { experience } from '../data/experience'
 import { profile } from '../data/profile'
+import engineeringBanner from '../assets/images/banner.jpg'
 import { projectCategories, projects } from '../data/projects'
 import { education } from '../data/education'
 import './portfolio-sections.css'
@@ -49,10 +50,15 @@ function Tags({ items = [] }) {
 export function About() {
   return <Frame id="about" label="About me" title={about.title}>
     <div className="pf-about-grid">
-      <div className="pf-bio">{about.paragraphs.map(text => <p key={text}>{text}</p>)}</div>
-      <dl className="pf-facts">{about.highlights.map(item => <div key={item.label}>
+      <div className="pf-bio">{about.paragraphs.map(text => <p key={text}>{text}</p>)}
+        <blockquote className="pf-panel">“I believe great software is built through clean architecture, thoughtful engineering, continuous learning and a strong understanding of real-world problems.”</blockquote></div>
+      <div className="pf-about-highlights">
+        <img src={engineeringBanner} width="2056" height="765" loading="lazy" decoding="async"
+          alt="Mayank Kumar, Senior Software Engineer — building scalable solutions with Python, AI and cloud."/>
+        <dl className="pf-facts">{about.highlights.map(item => <div key={item.label}>
         <Glyph name={item.icon} /><dt>{item.label}</dt><dd>{item.value}</dd>
-      </div>)}</dl>
+        </div>)}</dl>
+      </div>
     </div>
   </Frame>
 }
@@ -62,7 +68,7 @@ export function Skills() {
   const visible = skills.filter(skill => skill.visible)
   const categories = skillCategories.filter(category => visible.some(skill => skill.category === category.id))
   return <Frame id="skills" label="Technical skills" title="The engineering toolkit."
-    intro="Python and backend development are my focus. This index also includes tools and ideas I’m exploring.">
+    intro="The languages, platforms and tools I use across backend services, enterprise products and AI applications.">
     <Filters name="Filter skills by category" labels={categories.map(({ name }) => name)} value={filter} onChange={setFilter} />
     <div className="pf-skill-grid" aria-live="polite">
       {categories.filter(({ name }) => filter === 'All' || filter === name).map(category => {
@@ -141,13 +147,13 @@ export function Projects() {
   const categories = [...new Set([...projectCategories, ...projects.map(project => project.category).filter(Boolean)])]
   const shown = projects.filter(project => filter === 'All' || project.category === filter)
   return <Frame id="projects" label="Project showcase" title="Selected work."
-    intro="Independent builds that put an engineering idea to work.">
+    intro="A selection of enterprise products, proofs of concept and independent builds.">
     <Filters name="Filter projects by category" labels={categories} value={filter} onChange={setFilter} />
     <div className="pf-project-grid" aria-live="polite">{shown.map(project =>
       <article className={`pf-project-card pf-panel${project.featured ? ' pf-featured' : ''}`} key={project.id}>
         <ProjectArt project={project} /><div className="pf-project-body">
           <div className="pf-project-meta">{project.featured && <span className="pf-featured-label">Featured</span>}
-            <span>{project.type}</span></div>
+            <span>{project.type} · {project.category}</span></div>
           <h3>{project.title}</h3><p>{project.description}</p><Tags items={project.stack} />
           {project.status && <p className="pf-meta">Status: {project.status}</p>}
           <div className="pf-actions"><button type="button" aria-label={`View details for ${project.title}`}
@@ -178,10 +184,11 @@ export function Education() {
 }
 
 export function Leadership() {
-  return <Frame id="leadership" label="Leadership & approach" title="How I work.">
+  return <Frame id="leadership" label="Leadership & CSR" title="Leadership & Community Impact">
     <div className="pf-approach-grid">{approach.map((item, index) => <article className="pf-principle" key={item.title}>
       <div className="pf-card-top"><Glyph name={item.icon} /><span className="pf-index">/{String(index + 1).padStart(2, '0')}</span></div>
       <h3>{item.title}</h3><p>{item.description}</p>
+      {item.photo && <img loading="lazy" src={item.photo.src} alt={item.photo.alt} width={item.photo.width} height={item.photo.height}/>}
     </article>)}</div>
   </Frame>
 }

@@ -26,11 +26,11 @@ export default function Contact() {
   }
   const notices = { draft: 'Choose where to open your draft. Nothing has been sent.', error: 'Submission failed. Please try again or contact me by email or phone.', sent: 'Your message was accepted. Thank you for getting in touch.', invalid: 'Please enter more than whitespace in each field.' }
   return <section className="section contact-section" id="contact"><div className="wrap contact-grid"><div>
-    <div className="eyeline"><span className="light-dot"/> CONTACT</div><h2>Get in touch<i>.</i></h2><p>For conversations about backend engineering, AI applications, or working together.</p>
+    <div className="eyeline"><span className="light-dot"/> CONTACT</div><h2>Let's build something meaningful<i>.</i></h2><p>I'm interested in opportunities in full-stack engineering, scalable backend systems, cloud services and AI-powered applications.</p>
     <a className="email" href={`mailto:${socialLinks.email}`}><Mail size={18}/>{socialLinks.email}</a>
     {socialLinks.phone && <a className="phone" href={`tel:${socialLinks.phone}`}><Phone size={18}/>{socialLinks.phone}</a>}
     <Socials/>
-    <img className="contact-banner" loading="lazy" src={profile.banner} alt={`${profile.name}'s engineering banner`}/>
+    <p>{profile.location}</p><a className="pf-link" href={profile.resume} download>Download resume <ArrowUpRight size={16}/></a>
   </div><form className="contact-form" onSubmit={submit} onChange={() => { if (draft) { setDraft(null); setState('idle') } }}><div className="field-row"><label>Your name<input name="name" autoComplete="name" required maxLength={100}/></label><label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254}/></label></div><label>Subject<input name="subject" required maxLength={150}/></label><label>Message<textarea name="message" rows={4} required maxLength={2400}/></label>
     <button className="primary-btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending...' : endpoint ? 'Send message' : 'Compose email'} <ArrowUpRight size={17}/></button>
     <p role="status">{notices[state] || (!endpoint && 'Prepare a draft for webmail or your email app. Nothing is sent automatically.')}</p>

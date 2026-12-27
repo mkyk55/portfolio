@@ -1,19 +1,20 @@
 export const about = {
-  title: 'A backend perspective.',
+  title: 'Engineering scalable solutions. Building meaningful products.',
   paragraphs: [
     'I’m Mayank Kumar, a Senior Software Engineer with 9+ years of software development experience across enterprise web applications, APIs, databases, cloud solutions, AI-powered applications, and 3D/AR/VR products.',
     'I build production applications using React.js, Python, Django, FastAPI, C#, REST APIs, SQL Server, and Microsoft Azure, with end-to-end ownership across solution design, frontend/backend development, database design, API integration, authentication, deployment, and performance optimization.',
     'I also work with Azure OpenAI, Azure AI Search, vector search, embeddings, and Retrieval-Augmented Generation (RAG), and I value technical leadership, stakeholder alignment, and cross-team collaboration to deliver reliable, production-ready solutions.',
   ],
   highlights: [
-    { value: '~9 years', label: 'Development experience', icon: 'clock' },
+    { value: '9+ years', label: 'Development experience', icon: 'clock' },
     { value: 'Python', label: 'Primary language', icon: 'code' },
     { value: 'REST APIs', label: 'Backend & integration', icon: 'workflow' },
-    { value: 'Applied AI', label: 'Independent exploration', icon: 'network' },
+    { value: 'Applied AI', label: 'Enterprise search & retrieval', icon: 'network' },
   ],
 }
 
 export const approach = [
+  { title: 'Community impact', description: 'Plan and lead CSR initiatives at Ramboll, coordinating volunteers and stakeholders to deliver community programs.', icon: 'people' },
   { title: 'Ownership', description: 'Follow a change beyond the merge: know what it should do and how to tell if it works.', icon: 'compass' },
   { title: 'Leadership quality', description: 'Set quality bars, remove blockers early, and keep teams aligned on outcomes that matter.', icon: 'check' },
   { title: 'Stakeholder management', description: 'Translate technical trade-offs into clear decisions so stakeholders can commit with confidence.', icon: 'message' },

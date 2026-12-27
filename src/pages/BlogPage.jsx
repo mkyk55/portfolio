@@ -6,6 +6,7 @@ import { publishedPosts } from 'virtual:published-blog'
 import { categories } from '../data/categories'
 import './blog.css'
 
+const categoryOptions = [...new Set([...categories, ...publishedPosts.map(post => post.category)])]
 const dateFormat = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 export function BlogDate({ value }) {
   return <time dateTime={value}>{dateFormat.format(new Date(value))}</time>
@@ -50,7 +51,7 @@ export default function BlogPage() {
     <p className="bl-deck">Notes on building software, from a first prototype to the decisions that make it reliable.</p>
     <div className="bl-controls">
       <label className="bl-search"><Search aria-hidden="true" size={19}/><input type="search" aria-label="Search articles" placeholder="Search by title, tag, or keyword…" value={query} onChange={e => setQuery(e.target.value)}/></label>
-      <label className="bl-category">Category<select value={category} onChange={e => setCategory(e.target.value)}><option value="">All categories</option>{categories.map(name => <option key={name}>{name}</option>)}</select></label>
+      <label className="bl-category">Category<select value={category} onChange={e => setCategory(e.target.value)}><option value="">All categories</option>{categoryOptions.map(name => <option key={name}>{name}</option>)}</select></label>
       {(query || category) && <button type="button" onClick={clear} className="bl-action">Clear filters</button>}
     </div>
     {featured && <section><h2 className="bl-subhead"><Star size={20} aria-hidden="true"/> Featured article</h2><BlogCard post={featured} feature/></section>}
